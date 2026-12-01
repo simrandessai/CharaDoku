@@ -1,13 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#100d1c">
   <title>CharaDoku — Character Sudoku</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23a78bfa%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27%23171125%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23a78bfa%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 text-anchor=%27middle%27 fill=%27%23171125%27%3E%E2%9C%A6%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
   <div class="ambient ambient-one"></div>
   <div class="ambient ambient-two"></div>
@@ -28,7 +31,8 @@
       <div class="auth-intro">
         <p class="eyebrow">WELCOME TO CHARADOKU</p>
         <h1>Your characters.<br><span>Your challenge.</span></h1>
-        <p class="hero-description">Sign in to continue your puzzle journey, track your progress and compete for a place on the leaderboard.</p>
+        <p class="hero-description">Sign in to continue your puzzle journey, track your progress and compete for a place
+          on the leaderboard.</p>
         <div class="hero-facts"><span>▦ 9 × 9 puzzle</span><span>✦ 5 themes</span><span>♛ Player rankings</span></div>
       </div>
       <div class="auth-card">
@@ -37,20 +41,30 @@
           <button id="show-signup" class="auth-tab">Create account</button>
         </div>
         <form id="login-form">
-          <p class="eyebrow">PLAYER ACCESS</p><h2>Welcome back</h2>
-          <label>Username or email<input id="login-identity" required maxlength="60" autocomplete="username" placeholder="Enter username or email"></label>
-          <label>Password<input id="login-password" required type="password" maxlength="100" autocomplete="current-password" placeholder="Enter password"></label>
+          <p class="eyebrow">PLAYER ACCESS</p>
+          <h2>Welcome back</h2>
+          <label>Username or email<input id="login-identity" required maxlength="60" autocomplete="username"
+              placeholder="Enter username or email"></label>
+          <label>Password<input id="login-password" required type="password" maxlength="100"
+              autocomplete="current-password" placeholder="Enter password"></label>
           <button class="primary-button auth-submit" type="submit">Login to CharaDoku →</button>
-          <p class="auth-footnote">New player? <button type="button" id="login-to-signup" class="inline-link">Create an account</button></p>
+          <p class="auth-footnote">New player? <button type="button" id="login-to-signup" class="inline-link">Create an
+              account</button></p>
         </form>
         <form id="signup-form" class="hidden">
-          <p class="eyebrow">JOIN THE GAME</p><h2>Create player account</h2>
-          <label>Full name<input id="signup-name" required maxlength="50" autocomplete="name" placeholder="Your name"></label>
-          <label>Username<input id="signup-username" required minlength="3" maxlength="20" autocomplete="username" placeholder="Choose a username"></label>
-          <label>Email address<input id="signup-email" required type="email" maxlength="80" autocomplete="email" placeholder="you@example.com"></label>
-          <label>Password<input id="signup-password" required type="password" minlength="6" maxlength="100" autocomplete="new-password" placeholder="At least 6 characters"></label>
+          <p class="eyebrow">JOIN THE GAME</p>
+          <h2>Create player account</h2>
+          <label>Full name<input id="signup-name" required maxlength="50" autocomplete="name"
+              placeholder="Your name"></label>
+          <label>Username<input id="signup-username" required minlength="3" maxlength="20" autocomplete="username"
+              placeholder="Choose a username"></label>
+          <label>Email address<input id="signup-email" required type="email" maxlength="80" autocomplete="email"
+              placeholder="you@example.com"></label>
+          <label>Password<input id="signup-password" required type="password" minlength="6" maxlength="100"
+              autocomplete="new-password" placeholder="At least 6 characters"></label>
           <button class="primary-button auth-submit" type="submit">Create account →</button>
-          <p class="auth-footnote">Already registered? <button type="button" id="signup-to-login" class="inline-link">Login</button></p>
+          <p class="auth-footnote">Already registered? <button type="button" id="signup-to-login"
+              class="inline-link">Login</button></p>
         </form>
         <p id="auth-message" class="auth-message" aria-live="polite"></p>
       </div>
@@ -58,19 +72,29 @@
 
     <section id="dashboard-screen" class="screen hidden">
       <div class="dashboard-heading">
-        <div><p class="eyebrow">PLAYER CONTROL CENTRE</p><h2>Welcome, <span id="dashboard-name">Player</span>!</h2><p class="hero-description">Ready to challenge your logic today?</p></div>
+        <div>
+          <p class="eyebrow">PLAYER CONTROL CENTRE</p>
+          <h2>Welcome, <span id="dashboard-name">Player</span>!</h2>
+          <p class="hero-description">Ready to challenge your logic today?</p>
+        </div>
         <div class="player-avatar" id="player-avatar">★</div>
       </div>
       <div class="dashboard-grid">
-        <div class="dashboard-stat"><span class="stat-label">GAMES PLAYED</span><strong id="stat-played">0</strong><small>Wins and losses</small></div>
-        <div class="dashboard-stat"><span class="stat-label">WINS</span><strong id="stat-wins">0</strong><small>Puzzles solved</small></div>
-        <div class="dashboard-stat"><span class="stat-label">BEST TIME</span><strong id="stat-best">--:--</strong><small>Hint-free wins</small></div>
-        <div class="dashboard-stat"><span class="stat-label">TOTAL MISTAKES</span><strong id="stat-mistakes">0</strong><small>Across completed games</small></div>
+        <div class="dashboard-stat"><span class="stat-label">GAMES PLAYED</span><strong
+            id="stat-played">0</strong><small>Wins and losses</small></div>
+        <div class="dashboard-stat"><span class="stat-label">WINS</span><strong id="stat-wins">0</strong><small>Puzzles
+            solved</small></div>
+        <div class="dashboard-stat"><span class="stat-label">BEST TIME</span><strong
+            id="stat-best">--:--</strong><small>Hint-free wins</small></div>
+        <div class="dashboard-stat"><span class="stat-label">TOTAL MISTAKES</span><strong
+            id="stat-mistakes">0</strong><small>Across completed games</small></div>
       </div>
       <div class="dashboard-content">
         <div class="dashboard-panel">
-          <p class="eyebrow">YOUR NEXT CHALLENGE</p><h2>Ready to play?</h2>
-          <p class="hero-description">Choose nine characters, select a difficulty and solve a fresh CharaDoku puzzle.</p>
+          <p class="eyebrow">YOUR NEXT CHALLENGE</p>
+          <h2>Ready to play?</h2>
+          <p class="hero-description">Choose nine characters, select a difficulty and solve a fresh CharaDoku puzzle.
+          </p>
           <button id="dashboard-play" class="primary-button">Start playing →</button>
         </div>
         <div class="dashboard-panel">
@@ -82,8 +106,15 @@
         </div>
       </div>
       <div class="dashboard-panel leaderboard-panel">
-        <div class="leaderboard-title"><div><p class="eyebrow">CHALLENGE THE COMMUNITY</p><h2>Leaderboard</h2></div><span>Top players</span></div>
-        <div id="leaderboard-list" class="leaderboard-list"><p class="muted">Loading rankings...</p></div>
+        <div class="leaderboard-title">
+          <div>
+            <p class="eyebrow">CHALLENGE THE COMMUNITY</p>
+            <h2>Leaderboard</h2>
+          </div><span>Top players</span>
+        </div>
+        <div id="leaderboard-list" class="leaderboard-list">
+          <p class="muted">Loading rankings...</p>
+        </div>
       </div>
     </section>
 
@@ -91,14 +122,18 @@
       <div class="hero-copy">
         <p class="eyebrow">YOUR FAVORITE CHARACTERS. ONE CLASSIC PUZZLE.</p>
         <h1>Make every<br><span>move legendary.</span></h1>
-        <p class="hero-description">A fresh take on Sudoku. Build your squad of nine characters, then use logic to complete the board.</p>
+        <p class="hero-description">A fresh take on Sudoku. Build your squad of nine characters, then use logic to
+          complete the board.</p>
         <button id="start-button" class="primary-button">Build your squad <span>→</span></button>
         <div class="hero-facts"><span>▦ 9 × 9 puzzle</span><span>✦ 5 themes</span><span>♡ Your custom squad</span></div>
       </div>
       <div class="hero-art" aria-label="Decorative character tiles">
-        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
-        <div class="hero-tile tile-a">⚔️</div><div class="hero-tile tile-b">🦊</div>
-        <div class="hero-tile tile-c">⚡</div><div class="hero-tile tile-d">🛡️</div>
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-tile tile-a">⚔️</div>
+        <div class="hero-tile tile-b">🦊</div>
+        <div class="hero-tile tile-c">⚡</div>
+        <div class="hero-tile tile-d">🛡️</div>
         <div class="hero-center"><span>✦</span><strong>9</strong><small>HEROES</small></div>
       </div>
     </section>
@@ -130,7 +165,10 @@
 
     <section id="game-screen" class="screen hidden">
       <div class="game-heading">
-        <div><p class="eyebrow">THE PUZZLE</p><h2>Your <span>CharaDoku</span> board</h2></div>
+        <div>
+          <p class="eyebrow">THE PUZZLE</p>
+          <h2>Your <span>CharaDoku</span> board</h2>
+        </div>
         <div class="game-heading-actions">
           <button id="back-to-dashboard" class="text-button">⌂ Dashboard</button>
           <button id="back-to-selection" class="text-button">← Change squad</button>
@@ -158,7 +196,8 @@
         </div>
         <aside class="game-sidebar">
           <div class="stat-card">
-            <div class="stat-label">TIME ELAPSED</div><div id="timer" class="timer">00:00</div>
+            <div class="stat-label">TIME ELAPSED</div>
+            <div id="timer" class="timer">00:00</div>
           </div>
           <div class="stat-card">
             <div class="stat-label">YOUR CHARACTERS</div>
@@ -173,7 +212,8 @@
               <button id="erase-button" class="tool-button">⌫<span>Erase</span></button>
             </div>
           </div>
-          <p class="rule-tip"><strong>Remember the rules</strong><br>Each character appears once in every row, column and 3 × 3 box.</p>
+          <p class="rule-tip"><strong>Remember the rules</strong><br>Each character appears once in every row, column
+            and 3 × 3 box.</p>
         </aside>
       </div>
     </section>
@@ -182,7 +222,8 @@
   <div id="custom-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
     <div class="modal-card">
       <button class="modal-close" id="close-custom-modal" aria-label="Close">×</button>
-      <p class="eyebrow">MAKE IT YOURS</p><h2 id="custom-modal-title">Add a character</h2>
+      <p class="eyebrow">MAKE IT YOURS</p>
+      <h2 id="custom-modal-title">Add a character</h2>
       <label>Character name<input id="custom-name" type="text" maxlength="22" placeholder="e.g. My Hero"></label>
       <label>Emoji or symbol<input id="custom-symbol" type="text" maxlength="4" placeholder="🌟"></label>
       <div class="modal-actions"><button id="save-custom-character" class="primary-button">Add character</button></div>
@@ -200,7 +241,8 @@
         <div><strong id="gameover-mistakes" style="color: var(--red);">3 / 3</strong><span>Mistakes</span></div>
         <div><strong id="gameover-hints">0 / 5</strong><span>Hints Used</span></div>
       </div>
-      <div class="gameover-actions" style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 15px;">
+      <div class="gameover-actions"
+        style="display: flex; flex-direction: column; gap: 10px; width: 100%; margin-top: 15px;">
         <button id="gameover-new-button" class="primary-button" style="width: 100%;">Play a new puzzle →</button>
         <div style="display: flex; gap: 10px;">
           <button id="gameover-restart-button" class="secondary-button" style="flex: 1;">↺ Restart this puzzle</button>
@@ -212,13 +254,19 @@
 
   <div id="victory-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="victory-title">
     <div class="modal-card victory-card">
-      <div class="victory-icon">🏆</div><p class="eyebrow">PUZZLE COMPLETED</p>
-      <h2 id="victory-title">Legendary work!</h2><p id="victory-note">You completed the CharaDoku board.</p>
-      <div class="victory-stats"><div><strong id="victory-time">00:00</strong><span>Time</span></div><div><strong id="victory-mistakes">0</strong><span>Mistakes</span></div></div>
+      <div class="victory-icon">🏆</div>
+      <p class="eyebrow">PUZZLE COMPLETED</p>
+      <h2 id="victory-title">Legendary work!</h2>
+      <p id="victory-note">You completed the CharaDoku board.</p>
+      <div class="victory-stats">
+        <div><strong id="victory-time">00:00</strong><span>Time</span></div>
+        <div><strong id="victory-mistakes">0</strong><span>Mistakes</span></div>
+      </div>
       <button id="play-again-button" class="primary-button">Play another puzzle →</button>
     </div>
   </div>
   <div id="message-toast" class="toast" role="status"></div>
   <script type="module" src="src/app.js"></script>
 </body>
+
 </html>

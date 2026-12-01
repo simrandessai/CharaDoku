@@ -404,15 +404,6 @@ function enterValue(value) {
       showGameOver();
       return;
     }
-
-    // Auto-clear invalid character after brief red flash so the puzzle stays uncorrupted
-    setTimeout(() => {
-      if (board[row][col] === value && value !== solution[row][col]) {
-        board[row][col] = 0;
-        renderBoard();
-        renderCharacterPicker();
-      }
-    }, 750);
     return;
   }
 
